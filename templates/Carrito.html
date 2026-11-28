@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Tu carrito — Rumbo{% endblock %}
+{% block content %}
+
+<section class="compact-page-head">
+    <div class="container compact-head-grid">
+        <div>
+            <span class="kicker"><span></span> Tu selección</span>
+            <h1>Carrito de viaje</h1>
+            <p>Ajusta viajeros, fecha y servicios adicionales antes de confirmar tu reserva.</p>
+        </div>
+        <div class="checkout-steps stepper-pro">
+            <span class="active"><b>1</b> Carrito</span>
+            <i></i>
+            <span><b>2</b> Datos y pago</span>
+            <i></i>
+            <span><b>3</b> Confirmación</span>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section-wide checkout-section">
+    <div class="container checkout-layout">
+        <div class="cart-list">
+            {% if summary['items'] %}
+            {% for item in summary['items'] %}
+            <article class="cart-item cart-item-pro">
+                <div class="cart-img-wrap">
+                    <img src="{{ item.destination.image }}" alt="{{ item.destination.name }}">
+                    <span class="cart-days-badge">{{ item.package.days }} días</span>
+                </div>
+                <div class="cart-item-main">
+                    <div class="cart-item-title">
+                        <div>
+                            <span class="eyebrow">{{ item.destination.name }}</span>
+                            <h2>{{ item.package.name }}</h2>
+                            <p>{{ item.package.hotel }}</p>
+                        </div>
+                        <form action="{{ url_for('eliminar_carrito', item_id=item.item_id) }}" method="post">
+                            <button class="remove-pill" type="submit">× Quitar</button>
+                        </form>
+                    </div>
+
+                    <form class="cart-update-form" action="{{ url_for('actualizar_carrito', item_id=item.item_id) }}"
+                        method="post">
+                        <div class="form-grid compact-form cart-controls-box">
+                            <label class="field">
+                                <span>Viajeros</span>
+                                <input type="number" min="1" max="12" name="travelers" value="{{ item.travelers }}">
+                            </label>
+                            <label class="field">
+                                <span>Fecha de viaje</span>
+                                <input type="date" min="{{ min_date }}" name="travel_date"
+                                    value="{{ item.travel_date }}">
+                            </label>
+                        </div>
+
+                        <div class="extras-selector">
+                            <span>Extras por viajero</span>
+                            <div>
+                                {% for key, extra in extras_catalog.items() %}
+                                <label>
+                                    <input type="checkbox" name="extras" value="{{ key }}" {{ 'checked' if key in
+                                        item.extras else '' }}>
+                                    <span><strong>{{ extra.name }}</strong><small>+ {{ extra.price|money
+                                            }}</small></span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="cart-line-footer" style="align-items: center;">
+                            <button class="button button-ghost button-sm" type="submit">Actualizar paquete</button>
+                            <div class="cart-line-price">
+                                <small>Subtotal paquete</small>
+                                <strong>{{ item.subtotal|money }}</strong>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+            <div>
+                <a class="button button-ghost" href="{{ url_for('paquetes') }}">← Agregar otro paquete</a>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <div>⌁</div>
+                <h2>Tu carrito está vacío</h2>
+                <p>Explora nuestros paquetes o deja que el planificador encuentre tu destino ideal.</p>
+                <div style="display: flex; justify-content: center; gap: 10px; margin-top: 20px;">
+                    <a class="button button-primary" href="{{ url_for('paquetes') }}">Ver paquetes</a>
+                    <a class="button button-ghost" href="{{ url_for('formulario') }}">Usar planificador</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if summary['items'] %}
+        <aside class="order-summary">
+            <div class="summary-card summary-card-dark">
+                <span class="eyebrow light">Resumen de reserva</span>
+                <h2>Tu viaje</h2>
+                <div class="summary-lines">
+                    <div><span>Subtotal</span><strong>{{ summary.subtotal|money }}</strong></div>
+                    {% if summary.discount %}
+                    <div class="discount-line"><span>Descuento {{ summary.coupon_code }}</span><strong>− {{
+                            summary.discount|money }}</strong></div>
+                    {% endif %}
+                    <div><span>Tarifa de servicio (2.5%)</span><strong>{{ summary.service_fee|money }}</strong></div>
+                </div>
+                <div class="summary-total">
+                    <span>Total estimado</span>
+                    <strong>{{ summary.total|money }}</strong>
+                    <small>Impuestos incluidos · PEN</small>
+                </div>
+                <form class="coupon-form" action="{{ url_for('aplicar_cupon') }}" method="post">
+                    <input name="coupon" value="{{ summary.coupon_code }}" placeholder="Código de cupón">
+                    <button type="submit">Aplicar</button>
+                </form>
+                <p class="coupon-help">Cupones demo: <strong>VIAJA10</strong>, <strong>PERU20</strong> o
+                    <strong>SMART15</strong></p>
+                <a class="button button-light button-block button-lg" href="{{ url_for('checkout') }}">Ir al checkout
+                    →</a>
+                <div class="secure-note">✓ Simulación académica · Sin cobros reales</div>
+            </div>
+        </aside>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

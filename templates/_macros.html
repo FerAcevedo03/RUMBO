@@ -1,0 +1,73 @@
+{% macro destination_card(destination, compact=false) %}
+<article class="destination-card {{ 'compact' if compact else '' }}">
+    <div class="destination-media-wrap">
+        <a class="destination-media" href="{{ url_for('destino_detalle', slug=destination.slug) }}">
+            <img src="{{ destination.image }}" alt="{{ destination.name }}" loading="lazy">
+            <span class="destination-region">{{ destination.region }}</span>
+            <span class="destination-rating-bottom">★ {{ destination.rating }}</span>
+        </a>
+        <form class="card-fav-float" action="{{ url_for('toggle_favorite', slug=destination.slug) }}" method="post">
+            <button class="heart-button" type="submit" aria-label="Guardar {{ destination.name }}">♡</button>
+        </form>
+    </div>
+    <div class="destination-body">
+        <div class="dest-top-row">
+            <p class="eyebrow">{{ trip_type_labels.get(destination.trip_types[0], destination.trip_types[0]) }}</p>
+            <span class="dest-days">{{ destination.ideal_duration_min }}–{{ destination.ideal_duration_max }}
+                días</span>
+        </div>
+        <h3><a href="{{ url_for('destino_detalle', slug=destination.slug) }}">{{ destination.name }}</a></h3>
+        <p>{{ destination.tagline }}</p>
+        <div class="card-bottom-bar">
+            <div class="dest-price">
+                <small>Desde</small>
+                <strong>{{ destination.base_price|money }}</strong>
+            </div>
+            <a class="button button-ghost button-sm" href="{{ url_for('destino_detalle', slug=destination.slug) }}">Ver
+                destino →</a>
+        </div>
+    </div>
+</article>
+{% endmacro %}
+
+{% macro package_card(package, destination, default_date) %}
+<article class="package-card">
+    <div class="package-image">
+        <img src="{{ destination.image }}" alt="{{ package.name }}" loading="lazy">
+        <span class="pkg-cat">{{ package.category }}</span>
+        <span class="pkg-rating-badge">★ {{ destination.rating }}</span>
+    </div>
+    <div class="package-content">
+        <div class="package-top">
+            <div>
+                <p class="eyebrow">{{ destination.name }}</p>
+                <h3>{{ package.name }}</h3>
+            </div>
+        </div>
+        <div class="package-pills">
+            <span>{{ package.days }}d / {{ package.nights }}n</span>
+            <span>{{ package.hotel }}</span>
+            <span>{{ package.meals }}</span>
+        </div>
+        <ul class="mini-list">
+            {% for included in package.includes[:3] %}
+            <li>{{ included }}</li>
+            {% endfor %}
+        </ul>
+        <div class="package-footer">
+            <div>
+                <del>{{ package.old_price|money }}</del>
+                <strong>{{ package.price|money }}</strong>
+                <small>por persona</small>
+            </div>
+            <button class="button button-primary button-sm open-package-modal" type="button"
+                data-package-id="{{ package.id }}" data-package-name="{{ package.name }}">Reservar</button>
+        </div>
+        <form class="quick-add-form" id="form-{{ package.id }}"
+            action="{{ url_for('agregar_carrito', package_id=package.id) }}" method="post" hidden>
+            <input type="hidden" name="travelers" value="1">
+            <input type="hidden" name="travel_date" value="{{ default_date }}">
+        </form>
+    </div>
+</article>
+{% endmacro %}

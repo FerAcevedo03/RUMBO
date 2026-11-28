@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% block title %}Planificador inteligente — Rumbo{% endblock %}
+{% block body_class %}planner-page{% endblock %}
+{% block content %}
+<section class="planner-canvas">
+    <div class="container">
+        <div class="planner-card">
+            <div class="planner-card-top">
+                <div>
+                    <span class="kicker light"><span></span> Motor Rumbo</span>
+                    <h1>Diseña tu viaje a medida</h1>
+                </div>
+                <div class="planner-progress-box">
+                    <div class="planner-progress-copy">
+                        <span id="progressLabel">Paso 1 de 4</span>
+                        <strong id="progressPercent">25%</strong>
+                    </div>
+                    <div class="progress-track"><span id="progressBar"></span></div>
+                </div>
+            </div>
+
+            <div class="planner-card-body">
+                <form method="post" id="plannerForm" novalidate autocomplete="off">
+                    <div class="planner-step active" data-step="1">
+                        <div class="step-heading">
+                            <span>01 · Esencia</span>
+                            <h2>¿Qué tipo de viaje imaginas?</h2>
+                            <p>Elige la experiencia principal. Luego afinaremos los detalles.</p>
+                        </div>
+                        <div class="option-grid option-grid-3">
+                            {% for value, icon, title, text in [
+                            ('cultural','◫','Cultural','Historia, arte y tradiciones'),
+                            ('aventura','△','Aventura','Rutas activas y desafíos'),
+                            ('naturaleza','♧','Naturaleza','Paisajes, fauna y aire libre'),
+                            ('playa','≈','Playa','Mar, sol y descanso'),
+                            ('gastronomico','◉','Gastronómico','Sabores y experiencias locales'),
+                            ('relax','☼','Relax','Ritmo suave y desconexión')
+                            ] %}
+                            <label class="choice-card">
+                                <input type="radio" name="tipo_viaje" value="{{ value }}" required>
+                                <span class="choice-icon">{{ icon }}</span>
+                                <strong>{{ title }}</strong>
+                                <small>{{ text }}</small>
+                                <i>✓</i>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="planner-step" data-step="2">
+                        <div class="step-heading">
+                            <span>02 · Ritmo</span>
+                            <h2>¿Cómo debería sentirse el viaje?</h2>
+                            <p>El clima y la intensidad cambian por completo la experiencia.</p>
+                        </div>
+                        <div class="question-block">
+                            <h3>Clima preferido</h3>
+                            <div class="option-grid option-grid-3 compact-options">
+                                {% for value, icon, title in
+                                [('calido','☀','Cálido'),('templado','◒','Templado'),('frio','❄','Frío')] %}
+                                <label class="choice-card">
+                                    <input type="radio" name="clima" value="{{ value }}" required>
+                                    <span class="choice-icon">{{ icon }}</span>
+                                    <strong>{{ title }}</strong>
+                                    <i>✓</i>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="question-block">
+                            <h3>Intensidad</h3>
+                            <div class="segmented-options">
+                                {% for value, title, text in [
+                                ('baja','Suave','Tiempo libre y caminatas ligeras'),
+                                ('media','Equilibrada','Actividad y descanso en balance'),
+                                ('alta','Intensa','Días llenos y aventura')
+                                ] %}
+                                <label>
+                                    <input type="radio" name="intensidad" value="{{ value }}" {{ 'checked' if
+                                        value=='media' else '' }}>
+                                    <span><strong>{{ title }}</strong><small>{{ text }}</small></span>
+                                </label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="planner-step" data-step="3">
+                        <div class="step-heading">
+                            <span>03 · Logística</span>
+                            <h2>Hagamos que el plan sea realista</h2>
+                            <p>Duración, presupuesto y compañía ayudan a descartar opciones poco prácticas.</p>
+                        </div>
+                        <div class="form-grid">
+                            <label class="field">
+                                <span>Duración</span>
+                                <select name="duracion" required>
+                                    <option value="">Selecciona</option>
+                                    {% for value, label in [
+                                    ('2','Fin de semana · 2 días'),
+                                    ('4','Escapada · 4 días'),
+                                    ('5','Viaje medio · 5 días'),
+                                    ('7','Una semana · 7 días'),
+                                    ('10','Viaje largo · 10 días'),
+                                    ('15','Gran viaje · 15 días')
+                                    ] %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span>Presupuesto por persona</span>
+                                <select name="presupuesto" required>
+                                    <option value="">Selecciona</option>
+                                    <option value="economico">Económico · hasta S/ 400</option>
+                                    <option value="moderado">Moderado · S/ 400–850</option>
+                                    <option value="premium">Premium · más de S/ 850</option>
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span>¿Con quién viajas?</span>
+                                <select name="grupo" required>
+                                    <option value="">Selecciona</option>
+                                    {% for value, label in [
+                                    ('solo','Viajo solo/a'),
+                                    ('pareja','En pareja'),
+                                    ('amigos','Con amigos'),
+                                    ('familia','En familia')
+                                    ] %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label class="field">
+                                <span>Alojamiento preferido</span>
+                                <select name="alojamiento">
+                                    <option value="hotel">Hotel</option>
+                                    <option value="boutique">Hotel boutique</option>
+                                    <option value="hostel">Hostel</option>
+                                    <option value="lodge">Cabaña / Ecolodge</option>
+                                </select>
+                            </label>
+                            <input type="hidden" name="accesibilidad" value="estandar">
+                        </div>
+                    </div>
+
+                    <div class="planner-step" data-step="4">
+                        <div class="step-heading">
+                            <span>04 · Detalles</span>
+                            <h2>¿Qué no puede faltar?</h2>
+                            <p>Puedes marcar varias actividades. Esto afina el ranking final.</p>
+                        </div>
+                        <div class="check-grid">
+                            {% for value, icon, title in [
+                            ('museos','◫','Museos y patrimonio'),
+                            ('montana','△','Montaña y trekking'),
+                            ('gastronomia','◉','Gastronomía local'),
+                            ('playa','≈','Playa y descanso'),
+                            ('naturaleza','♧','Naturaleza y fauna'),
+                            ('fotografia','◎','Fotografía'),
+                            ('deportes_extremos','⚡','Deportes de aventura'),
+                            ('vida_nocturna','☾','Vida nocturna')
+                            ] %}
+                            <label class="check-card">
+                                <input type="checkbox" name="actividades" value="{{ value }}">
+                                <span>{{ icon }}</span>
+                                <strong>{{ title }}</strong>
+                                <i>✓</i>
+                            </label>
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" name="genero" value="prefiero_no_decir">
+                        <div class="analysis-preview">
+                            <div class="pulse-dot"></div>
+                            <div>
+                                <strong>Listo para analizar</strong>
+                                <p>Compararemos tus respuestas con 12 destinos y cientos de combinaciones.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="planner-controls">
+                        <button class="button button-ghost" type="button" id="prevStep" disabled>← Atrás</button>
+                        <button class="button button-primary" type="button" id="nextStep">Continuar →</button>
+                        <button class="button button-primary" type="submit" id="submitPlanner" hidden>Generar mi
+                            recomendación ✦</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/planner.js') }}"></script>{% endblock %}

@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block title %}Sobre el proyecto — Rumbo{% endblock %}
+{% block content %}
+
+<section class="compact-page-head">
+    <div class="container compact-head-grid">
+        <div>
+            <span class="kicker"><span></span> Arquitectura y sustento</span>
+            <h1>Rumbo bajo el capó</h1>
+            <p>Aplicación web turística desarrollada en Python y Flask que combina tres paradigmas de programación para
+                recomendar destinos, cotizar paquetes y gestionar reservas.</p>
+        </div>
+        <div class="head-trust-pills">
+            <span>✓ Python + Flask</span>
+            <span>✓ 49 pruebas OK</span>
+            <span>✓ API JSON</span>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section-wide">
+    <div class="container">
+        <div class="section-heading small">
+            <span class="eyebrow">Enfoque multiparadigma</span>
+            <h2>Tres paradigmas, una sola experiencia</h2>
+        </div>
+        <div class="architecture-grid">
+            <article>
+                <span>01 · Imperativo / OO</span>
+                <h3>Control y persistencia</h3>
+                <p><code>app.py</code> gestiona rutas y sesiones. <code>TravelRecommendationController</code> orquesta
+                    la validación y <code>BookingRepository</code> administra las reservas.</p>
+                <ul>
+                    <li>Flujo de navegación y sesiones Flask</li>
+                    <li>Normalización y validación de entradas</li>
+                    <li>Persistencia local en <code>bookings.json</code></li>
+                </ul>
+            </article>
+            <article>
+                <span>02 · Funcional</span>
+                <h3>Cálculo y transformación</h3>
+                <p><code>processor.py</code> aplica funciones puras para puntuar destinos, ordenar el ranking, filtrar
+                    el catálogo, cotizar paquetes y armar itinerarios.</p>
+                <ul>
+                    <li><code>map()</code> para evaluar los 12 destinos</li>
+                    <li><code>filter()</code> para búsquedas y filtros</li>
+                    <li><code>reduce()</code> para puntajes y subtotales</li>
+                </ul>
+            </article>
+            <article>
+                <span>03 · Lógico</span>
+                <h3>Inferencia declarativa</h3>
+                <p><code>logic_rules.py</code> declara hechos y relaciones de compatibilidad usando <strong>miniKanren
+                        (<code>kanren</code>)</strong> con respaldo declarativo en Python puro.</p>
+                <ul>
+                    <li>Unificación de hechos por destino</li>
+                    <li>Regla compuesta <code>es_recomendacion_fuerte()</code></li>
+                    <li>Verificación de 8 criterios de afinidad</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+    <div class="container">
+        <div class="cta-process-box">
+            <div class="cta-process-head">
+                <div>
+                    <span class="eyebrow light">Flujo de datos</span>
+                    <h2>Desde tus preferencias hasta el comprobante</h2>
+                </div>
+                <a class="button button-light" href="{{ url_for('formulario') }}">Probar planificador →</a>
+            </div>
+            <div class="flow-line" style="margin-top: 30px;">
+                <div><span>01</span><strong>Preferencias</strong><small>8 dimensiones</small></div><i>→</i>
+                <div><span>02</span><strong>Scoring</strong><small>12 destinos</small></div><i>→</i>
+                <div><span>03</span><strong>Inferencia</strong><small>miniKanren</small></div><i>→</i>
+                <div><span>04</span><strong>Cotización</strong><small>Extras y cupones</small></div><i>→</i>
+                <div><span>05</span><strong>Reserva</strong><small>JSON local</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft" id="api">
+    <div class="container about-two-col">
+        <div>
+            <span class="eyebrow">API JSON incorporada</span>
+            <h2>Servicios listos para cualquier cliente.</h2>
+            <p>Además de las vistas HTML con Jinja2, Rumbo expone endpoints JSON para consultar el catálogo, generar
+                itinerarios, procesar preferencias y cotizar carritos.</p>
+            <div class="metrics-cards">
+                <div><strong>{{ metrics.destinations }}</strong><span>destinos</span></div>
+                <div><strong>{{ metrics.packages }}</strong><span>paquetes</span></div>
+                <div><strong>49</strong><span>pruebas OK</span></div>
+            </div>
+        </div>
+        <div class="code-window">
+            <div><span></span><span></span><span></span></div>
+            <pre><code>GET  /api/destinos
+GET  /api/destinos/cusco/itinerario?dias=5
+POST /api/procesar-preferencias
+POST /api/generar-recomendacion
+POST /api/cotizar
+GET  /api/estadisticas</code></pre>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="seguridad">
+    <div class="container">
+        <div class="section-heading small">
+            <span class="eyebrow">Alcance académico y seguridad</span>
+            <h2>Checkout realista, sin pasarela externa</h2>
+            <p>El flujo de pago simula tarjeta, Yape, Plin, transferencia y pago en agencia con validaciones estrictas
+                de formulario.</p>
+        </div>
+        <div class="assurance-grid">
+            <article>
+                <span>01</span>
+                <h3>Cero datos sensibles</h3>
+                <p>No almacena números completos de tarjeta ni códigos CVV; solo conserva los últimos 4 dígitos o la
+                    referencia de operación.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3>Sesiones seguras</h3>
+                <p>El carrito, los favoritos y el estado del planificador se gestionan mediante cookies de sesión con
+                    atributos HttpOnly y SameSite.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3>Trazabilidad local</h3>
+                <p>Cada reserva genera un código único consultable en la sección <em>Mis reservas</em> y respaldado en
+                    <code>storage/bookings.json</code>.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading small">
+            <span class="eyebrow">Lenguajes de Programación (100000SI68) · Semana 18</span>
+            <h2>Equipo de desarrollo</h2>
+        </div>
+        <div class="bento-stats-grid">
+            <article>
+                <strong>01</strong>
+                <span>Oswaldo Obed Giraldo Cruzado</span>
+                <small>Integrante · Equipo RUMBO</small>
+            </article>
+            <article>
+                <strong>02</strong>
+                <span>Jordhy Ivan Gonzalez Plasencia</span>
+                <small>Integrante · Equipo RUMBO</small>
+            </article>
+            <article>
+                <strong>03</strong>
+                <span>Pitter Imanol Lescano Culquichicon</span>
+                <small>Integrante · Equipo RUMBO</small>
+            </article>
+            <article>
+                <strong>04</strong>
+                <span>Franco Eduardo Vásquez Rojas</span>
+                <small>Integrante · Equipo RUMBO</small>
+            </article>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import destination_card with context %}
+{% block title %}Favoritos — Rumbo{% endblock %}
+{% block content %}
+<section class="page-hero mini-hero"><div class="container"><span class="kicker"><span></span> Tu colección</span><h1>Destinos guardados</h1><p>Reúne ideas, compáralas y conviértelas en tu siguiente viaje.</p></div></section>
+<section class="section"><div class="container">{% if destinations %}<div class="favorites-toolbar"><p><strong>{{ destinations|length }}</strong> destino(s) guardado(s)</p>{% if destinations|length >= 2 %}<a class="button button-primary button-sm" href="{{ url_for('comparar', destinos=destinations|map(attribute='slug')|join(',')) }}">Comparar favoritos</a>{% endif %}</div><div class="destination-grid">{% for destination in destinations %}{{ destination_card(destination) }}{% endfor %}</div>{% else %}<div class="empty-state"><div>♡</div><h2>Aún no guardaste destinos</h2><p>Usa el corazón en cualquier tarjeta para construir tu lista.</p><a class="button button-primary" href="{{ url_for('explorar') }}">Descubrir destinos</a></div>{% endif %}</div></section>
+{% endblock %}

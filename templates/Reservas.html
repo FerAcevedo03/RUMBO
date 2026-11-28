@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Mis reservas — Rumbo{% endblock %}
+{% block content %}
+<section class="page-hero mini-hero">
+    <div class="container"><span class="kicker"><span></span> Centro de viajes</span>
+        <h1>Mis reservas</h1>
+        <p>Consulta tus reservas recientes o búscalas usando el correo del viajero principal.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="container reservations-layout">
+        <form class="reservation-search" method="get">
+            <div><label class="field"><span>Correo de la reserva</span><input type="email" name="email"
+                        value="{{ searched_email }}" placeholder="tu@correo.com" required></label><button
+                    class="button button-primary" type="submit">Buscar reservas</button></div>
+            <p>En esta demostración, la búsqueda consulta el archivo JSON local del proyecto.</p>
+        </form>{% if bookings %}<div class="reservation-list">{% for booking in bookings %}<article
+                class="reservation-card">
+                <div class="reservation-top">
+                    <div><span class="eyebrow">{{ booking.reference }}</span>
+                        <h2>{{ booking.summary['items'][0].destination.name }}{% if booking.summary['items']|length > 1
+                            %} + {{ booking.summary['items']|length - 1 }} más{% endif %}</h2>
+                        <p>Creada el {{ booking.created_at[:10]|date_es }}</p>
+                    </div><span
+                        class="status-badge {{ 'pending' if 'Pendiente' in booking.status else 'confirmed' }}">{{
+                        booking.status }}</span>
+                </div>
+                <div class="reservation-meta">
+                    <div><small>Viajero</small><strong>{{ booking.customer.first_name }} {{ booking.customer.last_name
+                            }}</strong></div>
+                    <div><small>Total</small><strong>{{ booking.summary.total|money }}</strong></div>
+                    <div><small>Método</small><strong>{{ booking.payment.method|upper }}</strong></div><a
+                        class="button button-ghost button-sm"
+                        href="{{ url_for('confirmacion', reference=booking.reference) }}">Ver comprobante</a>
+                </div>
+            </article>{% endfor %}</div>{% else %}<div class="empty-state">
+            <div>▤</div>
+            <h2>No hay reservas para mostrar</h2>
+            <p>{{ 'No encontramos reservas con ese correo.' if searched_email else 'Tus reservas creadas en esta sesión
+                aparecerán aquí.' }}</p><a class="button button-primary" href="{{ url_for('paquetes') }}">Explorar
+                paquetes</a>
+        </div>{% endif %}
+    </div>
+</section>
+{% endblock %}

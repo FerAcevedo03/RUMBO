@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import destination_card, package_card with context %}
+{% block title %}Rumbo — Descubre tu próximo destino{% endblock %}
+{% block description %}Descubre destinos peruanos, recibe recomendaciones inteligentes y reserva paquetes turísticos desde una sola plataforma.{% endblock %}
+{% block content %}
+
+<section class="hero-editorial-wrap">
+    <div class="container">
+        <div class="hero-banner" style="--banner-img: url('{{ destination_map['cusco'].image }}');">
+            <div class="hero-banner-shade"></div>
+            <div class="hero-banner-inner">
+                <span class="hero-pill-badge">✦ Recomendador turístico del Perú</span>
+                <h1>Viaja con criterio,<br><em>no al azar.</em></h1>
+                <p>Compara 12 destinos peruanos según tu presupuesto, clima y estilo de viaje. Recibe una ruta explicada y reserva en minutos.</p>
+
+                <form action="{{ url_for('explorar') }}" method="get" class="hero-inline-search">
+                    <label>
+                        <span>Destino</span>
+                        <input name="q" placeholder="Cusco, Máncora, Huaraz...">
+                    </label>
+                    <label>
+                        <span>Experiencia</span>
+                        <select name="tipo">
+                            <option value="">Cualquiera</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="aventura">Aventura</option>
+                            <option value="naturaleza">Naturaleza</option>
+                            <option value="playa">Playa</option>
+                            <option value="gastronomico">Gastronomía</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Presupuesto</span>
+                        <select name="presupuesto">
+                            <option value="">Todos</option>
+                            <option value="economico">Económico</option>
+                            <option value="moderado">Moderado</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </label>
+                    <button class="button button-primary" type="submit">Buscar →</button>
+                </form>
+
+                <div class="hero-quick-tags">
+                    <span>Explora por estilo:</span>
+                    <a href="{{ url_for('explorar', tipo='cultural') }}">Cultural</a>
+                    <a href="{{ url_for('explorar', tipo='playa') }}">Playa</a>
+                    <a href="{{ url_for('explorar', tipo='aventura') }}">Aventura</a>
+                    <a href="{{ url_for('explorar', tipo='naturaleza') }}">Naturaleza</a>
+                    <a href="{{ url_for('explorar', tipo='gastronomico') }}">Gastronomía</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bento-intro">
+    <div class="container bento-grid">
+        <div class="bento-planner-card">
+            <div>
+                <span class="kicker light"><span></span> Planificador inteligente</span>
+                <h2>¿No sabes a dónde ir? Deja que la lógica te ayude.</h2>
+                <p>Responde 4 pasos breves y nuestro motor funcional + lógico evalúa 8 dimensiones para darte el destino más afín y su itinerario.</p>
+            </div>
+            <div class="bento-actions">
+                <a class="button button-light" href="{{ url_for('formulario') }}">Diseñar mi viaje →</a>
+                <a class="button button-glass" href="{{ url_for('comparar') }}">Comparar destinos</a>
+            </div>
+        </div>
+
+        <div class="bento-stats-grid">
+            <article>
+                <strong>{{ metrics.destinations }}</strong>
+                <span>Destinos curados</span>
+                <small>Costa, sierra y selva del Perú</small>
+            </article>
+            <article>
+                <strong>{{ metrics.packages }}</strong>
+                <span>Paquetes listos</span>
+                <small>Con hotel, tours y extras</small>
+            </article>
+            <article>
+                <strong>{{ metrics.regions }}</strong>
+                <span>Regiones</span>
+                <small>Rutas para cada temporada</small>
+            </article>
+            <article>
+                <strong>3</strong>
+                <span>Paradigmas</span>
+                <small>OO, funcional y lógico</small>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-heading split-heading">
+            <div>
+                <span class="eyebrow">Selección editorial</span>
+                <h2>Destinos que marcan el rumbo</h2>
+                <p>Rutas culturales, escapadas de playa y aventura en montaña con precios claros.</p>
+            </div>
+            <a class="text-link" href="{{ url_for('explorar') }}">Ver los {{ metrics.destinations }} destinos →</a>
+        </div>
+        <div class="destination-grid">
+            {% for destination in featured_destinations %}
+            {{ destination_card(destination) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container">
+        <div class="section-heading split-heading">
+            <div>
+                <span class="eyebrow">Paquetes reservables</span>
+                <h2>Todo armado, sin letra chica</h2>
+                <p>Elige fecha, cantidad de viajeros y servicios adicionales con cotización al instante.</p>
+            </div>
+            <a class="text-link" href="{{ url_for('paquetes') }}">Ver todos los paquetes →</a>
+        </div>
+        <div class="package-grid">
+            {% for package in featured_packages %}
+            {{ package_card(package, destination_map[package.destination_slug], default_date) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-process-box">
+            <div class="cta-process-head">
+                <div>
+                    <span class="eyebrow light">Cómo funciona Rumbo</span>
+                    <h2>Tres pasos para pasar de la idea a tu reserva.</h2>
+                </div>
+                <a class="button button-light" href="{{ url_for('formulario') }}">Empezar ahora →</a>
+            </div>
+            <div class="cta-steps-3">
+                <article>
+                    <span>01</span>
+                    <h3>Define tu perfil</h3>
+                    <p>Elige clima, presupuesto, duración y actividades que realmente disfrutas.</p>
+                </article>
+                <article>
+                    <span>02</span>
+                    <h3>Recibe tu ranking</h3>
+                    <p>Evaluamos cada destino con reglas lógicas y te explicamos por qué encaja.</p>
+                </article>
+                <article>
+                    <span>03</span>
+                    <h3>Cotiza y reserva</h3>
+                    <p>Personaliza tu paquete con extras y genera tu comprobante al instante.</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}{% endblock %}

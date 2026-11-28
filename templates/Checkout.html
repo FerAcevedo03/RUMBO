@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — Rumbo{% endblock %}
+{% block content %}
+
+<section class="compact-page-head">
+    <div class="container compact-head-grid">
+        <div>
+            <span class="kicker"><span></span> Paso final</span>
+            <h1>Confirma tu reserva</h1>
+            <p>Completa los datos del viajero principal y elige tu método de pago.</p>
+        </div>
+        <div class="checkout-steps stepper-pro">
+            <span class="done"><b>✓</b> Carrito</span>
+            <i></i>
+            <span class="active"><b>2</b> Datos y pago</span>
+            <i></i>
+            <span><b>3</b> Confirmación</span>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section-wide checkout-section">
+    <div class="container checkout-layout">
+        <form class="checkout-form" method="post" id="checkoutForm">
+            <section class="form-card checkout-card-pro">
+                <div class="form-card-heading">
+                    <span>01</span>
+                    <div>
+                        <h2>Datos de contacto</h2>
+                        <p>Enviaremos el comprobante y las novedades de la reserva.</p>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Nombres</span>
+                        <input name="first_name" value="{{ form_data.get('first_name','') }}" autocomplete="given-name"
+                            placeholder="" required>
+                    </label>
+                    <label class="field">
+                        <span>Apellidos</span>
+                        <input name="last_name" value="{{ form_data.get('last_name','') }}" autocomplete="family-name"
+                            placeholder="" required>
+                    </label>
+                    <label class="field">
+                        <span>Correo electrónico</span>
+                        <input type="email" name="email" value="{{ form_data.get('email','') }}" autocomplete="email"
+                            placeholder="" required>
+                    </label>
+                    <label class="field">
+                        <span>Teléfono</span>
+                        <input name="phone" value="{{ form_data.get('phone','') }}" autocomplete="tel"
+                            placeholder="" required>
+                    </label>
+                    <label class="field full">
+                        <span>DNI o pasaporte</span>
+                        <input name="document" value="{{ form_data.get('document','') }}" autocomplete="off"
+                            placeholder="" required>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-card checkout-card-pro">
+                <div class="form-card-heading">
+                    <span>02</span>
+                    <div>
+                        <h2>Método de pago</h2>
+                        <p>Simulación académica: nunca almacenamos el número completo ni el CVV.</p>
+                    </div>
+                </div>
+
+                <div class="payment-tabs payment-tabs-pro payment-tabs-3">
+                    {% for method in payment_methods if method.id in ['card', 'yape', 'transfer'] %}
+                    <label>
+                        <input type="radio" name="payment_method" value="{{ method.id }}" {{ 'checked' if
+                            form_data.get('payment_method','card')==method.id else '' }}>
+                        <span>
+                            <i class="pay-check">✓</i>
+                            <b class="pay-svg">
+                                {% if method.id == 'card' %}
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                                    <line x1="2" y1="10" x2="22" y2="10" />
+                                </svg>
+                                {% elif method.id == 'yape' %}
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="6" y="2" width="12" height="20" rx="2" />
+                                    <line x1="12" y1="18" x2="12.01" y2="18" />
+                                </svg>
+                                {% else %}
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 2L2 7h20L12 2z" />
+                                </svg>
+                                {% endif %}
+                            </b>
+                            <strong>{{ method.name }}</strong>
+                            <small>{{ method.description }}</small>
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="payment-panel" data-payment-panel="card">
+                    <div class="card-brand-strip">
+                        <span>Tarjetas aceptadas (demo)</span>
+                        <div><b>VISA</b><b>MASTERCARD</b><b>AMEX</b></div>
+                    </div>
+                    <div class="form-grid">
+                        <label class="field full">
+                            <span>Número de tarjeta de demostración</span>
+                            <input name="card_number" inputmode="numeric" maxlength="23"
+                                placeholder="4111 1111 1111 1111">
+                        </label>
+                        <label class="field">
+                            <span>Vencimiento</span>
+                            <input name="expiry" maxlength="5" placeholder="MM/AA">
+                        </label>
+                        <label class="field">
+                            <span>CVV</span>
+                            <input name="cvv" inputmode="numeric" maxlength="4" placeholder="123">
+                        </label>
+                        <label class="field full">
+                            <span>Nombre en la tarjeta</span>
+                            <input name="card_holder" placeholder="Como aparece en la tarjeta">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="payment-panel" data-payment-panel="mobile" hidden>
+                    <div class="mobile-payment">
+                        <img class="yape-qr-img" src="{{ url_for('static', filename='yape-qr.jpg') }}" alt="QR Yape">
+                        <div>
+                            <h3>Escanea el QR con Yape</h3>
+                            <p>Luego ingresa el código de operación (en modo demo puedes escribir cualquier número de 6
+                                o más dígitos).</p>
+                            <label class="field">
+                                <span>Código de operación</span>
+                                <input name="operation_code" placeholder="Ej. 987654321">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-panel" data-payment-panel="transfer" hidden>
+                    <div class="bank-box">
+                        <h3>Transferencia bancaria</h3>
+                        <p>Banco Demo · Cuenta 000-123456789 · CCI 00000000123456789000</p>
+                        <label class="field">
+                            <span>Número de operación (opcional)</span>
+                            <input name="operation_code_transfer" placeholder="Puedes completarlo después">
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <div>
+                <a class="button button-ghost" href="{{ url_for('carrito') }}">← Volver al carrito</a>
+            </div>
+        </form>
+
+        <aside class="order-summary">
+            <div class="summary-card summary-card-dark sticky-summary">
+                <span class="eyebrow light">Tu pedido</span>
+                <h2>{{ summary['items']|length }} experiencia{{ 's' if summary['items']|length != 1 else '' }}</h2>
+                {% for item in summary['items'] %}
+                <div class="checkout-product">
+                    <img src="{{ item.destination.image }}" alt="{{ item.destination.name }}">
+                    <div>
+                        <strong>{{ item.package.name }}</strong>
+                        <small>{{ item.travelers }} viajero(s) · {{ item.travel_date|date_es }}</small>
+                        <span>{{ item.subtotal|money }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="summary-lines">
+                    <div><span>Subtotal</span><strong>{{ summary.subtotal|money }}</strong></div>
+                    {% if summary.discount %}
+                    <div class="discount-line"><span>Descuento</span><strong>− {{ summary.discount|money }}</strong>
+                    </div>
+                    {% endif %}
+                    <div><span>Tarifa de servicio</span><strong>{{ summary.service_fee|money }}</strong></div>
+                </div>
+                <div class="summary-total">
+                    <span>Total a pagar</span>
+                    <strong>{{ summary.total|money }}</strong>
+                    <small>Impuestos incluidos · PEN</small>
+                </div>
+
+                <label class="terms-check terms-dark-box">
+                    <input type="checkbox" name="terms" value="1" form="checkoutForm" required>
+                    <span>Acepto los términos y comprendo que es una simulación académica.</span>
+                </label>
+
+                <button class="button button-light button-block button-lg" type="submit" form="checkoutForm">Confirmar
+                    reserva →</button>
+                <div class="secure-note">✓ Reserva trazable con código único</div>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>{% endblock %}

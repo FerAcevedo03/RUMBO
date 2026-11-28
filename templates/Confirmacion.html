@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Reserva {{ booking.reference }} — Rumbo{% endblock %}
+{% block content %}
+<section class="confirmation-section">
+    <div class="container confirmation-wrap">
+        <div class="checkout-steps stepper-pro" style="justify-content: center; margin-bottom: 28px;">
+            <span class="done"><b>✓</b> Carrito</span>
+            <i></i>
+            <span class="done"><b>✓</b> Datos y pago</span>
+            <i></i>
+            <span class="active"><b>3</b> Confirmación</span>
+        </div>
+
+        <div class="success-mark"><span>✓</span></div>
+        <span class="kicker"><span></span> Reserva registrada</span>
+        <h1>Tu próxima historia ya tiene código.</h1>
+        <p>Enviamos el resumen a <strong>{{ booking.customer.email }}</strong>. Guarda esta referencia para consultar tu
+            reserva.</p>
+
+        <div class="reference-box">
+            <small>Código de reserva</small>
+            <strong>{{ booking.reference }}</strong>
+            <button type="button" data-copy="{{ booking.reference }}">Copiar</button>
+        </div>
+
+        <div class="confirmation-grid">
+            <div class="receipt-card">
+                <div class="receipt-head">
+                    <div>
+                        <span class="eyebrow">Comprobante</span>
+                        <h2>{{ booking.status }}</h2>
+                    </div>
+                    <span class="status-badge {{ 'pending' if 'Pendiente' in booking.status else 'confirmed' }}">{{
+                        booking.status }}</span>
+                </div>
+
+                {% for item in booking.summary['items'] %}
+                <article class="receipt-trip">
+                    <img src="{{ item.destination.image }}" alt="{{ item.destination.name }}">
+                    <div>
+                        <h3>{{ item.package.name }}</h3>
+                        <p>{{ item.destination.name }} · {{ item.package.days }} días</p>
+                        <span>{{ item.travelers }} viajero(s) · {{ item.travel_date|date_es }}</span>
+                    </div>
+                    <strong>{{ item.subtotal|money }}</strong>
+                </article>
+                {% endfor %}
+
+                <div class="receipt-lines">
+                    <div><span>Subtotal</span><strong>{{ booking.summary.subtotal|money }}</strong></div>
+                    {% if booking.summary.discount %}
+                    <div><span>Descuento</span><strong>− {{ booking.summary.discount|money }}</strong></div>
+                    {% endif %}
+                    <div><span>Tarifa de servicio</span><strong>{{ booking.summary.service_fee|money }}</strong></div>
+                    <div class="receipt-total">
+                        <span>Total pagado / por pagar</span>
+                        <strong>{{ booking.summary.total|money }}</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top: 22px; text-align: right;">
+                    <button class="button button-ghost button-sm" type="button" onclick="window.print()">Imprimir
+                        comprobante</button>
+                </div>
+            </div>
+
+            <aside class="next-card">
+                <span class="eyebrow">Qué sigue</span>
+                <div class="next-step">
+                    <span>1</span>
+                    <div>
+                        <h3>Revisa tu correo</h3>
+                        <p>Encontrarás la referencia y el resumen del viaje.</p>
+                    </div>
+                </div>
+                <div class="next-step">
+                    <span>2</span>
+                    <div>
+                        <h3>Validación</h3>
+                        <p>{{ 'El pago quedó confirmado en esta simulación.' if booking.status == 'Confirmada' else 'La
+                            reserva espera validación o pago.' }}</p>
+                    </div>
+                </div>
+                <div class="next-step">
+                    <span>3</span>
+                    <div>
+                        <h3>Prepara la aventura</h3>
+                        <p>Usa el itinerario y las recomendaciones del destino.</p>
+                    </div>
+                </div>
+                <a class="button button-primary button-block" href="{{ url_for('mis_reservas') }}">Ver mis reservas</a>
+                <a class="button button-ghost button-block" style="margin-top: 10px;"
+                    href="{{ url_for('explorar') }}">Seguir explorando</a>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

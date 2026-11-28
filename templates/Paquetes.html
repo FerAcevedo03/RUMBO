@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import package_card with context %}
+{% block title %}Paquetes turísticos — Rumbo{% endblock %}
+{% block content %}
+<section class="compact-page-head">
+    <div class="container compact-head-grid">
+        <div>
+            <span class="kicker"><span></span> Experiencias reservables</span>
+            <h1>Paquetes listos para viajar</h1>
+            <p>Compara qué incluye cada ruta, suma extras y cotiza al instante antes del checkout.</p>
+        </div>
+        <div class="head-trust-pills">
+            <span>✓ Sin costos ocultos</span>
+            <span>✓ Cotización instantánea</span>
+            <span>✓ Pago demo protegido</span>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section-wide">
+    <div class="container">
+        <div class="category-tabs">
+            <a class="{{ 'active' if not selected_category else '' }}" href="{{ url_for('paquetes') }}">Todos</a>
+            {% for category in categories %}
+            <a class="{{ 'active' if selected_category == category else '' }}"
+                href="{{ url_for('paquetes', categoria=category) }}">{{ category }}</a>
+            {% endfor %}
+        </div>
+        <div class="package-grid package-grid-large">
+            {% for package in packages %}
+            {{ package_card(package, destination_map[package.destination_slug], default_date) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="container assurance-grid">
+        <article><span>01</span>
+            <h3>Precio explicado</h3>
+            <p>Ves paquete, extras, descuento y tarifa antes de confirmar.</p>
+        </article>
+        <article><span>02</span>
+            <h3>Fechas flexibles</h3>
+            <p>La temporada ajusta el precio automáticamente según el mes.</p>
+        </article>
+        <article><span>03</span>
+            <h3>Reserva trazable</h3>
+            <p>Cada compra genera un código y comprobante consultable.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

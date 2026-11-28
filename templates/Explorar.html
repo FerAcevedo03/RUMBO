@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import destination_card with context %}
+{% block title %}Explorar destinos — Rumbo{% endblock %}
+{% block content %}
+<section class="compact-page-head">
+    <div class="container compact-head-grid">
+        <div>
+            <span class="kicker"><span></span> Catálogo de destinos</span>
+            <h1>Explora el Perú a tu ritmo</h1>
+            <p>Filtra por región, experiencia o presupuesto y compara tus favoritos antes de reservar.</p>
+        </div>
+        <div class="head-ai-pill">
+            <span>✦</span>
+            <div>
+                <strong>¿No sabes cuál elegir?</strong>
+                <small>Deja que el motor lógico decida por ti.</small>
+            </div>
+            <a class="button button-primary button-sm" href="{{ url_for('formulario') }}">Planificador →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section catalog-section-wide">
+    <div class="container">
+        <form method="get" id="filterForm" class="horizontal-filters">
+            <label class="field">
+                <span>Buscar</span>
+                <input type="search" name="q" value="{{ filters.query }}" placeholder="Cusco, playa, trekking...">
+            </label>
+            <label class="field">
+                <span>Región</span>
+                <select name="region">
+                    <option value="">Todas</option>
+                    {% for region in regions %}
+                    <option value="{{ region }}" {{ 'selected' if filters.region==region else '' }}>{{ region }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="field">
+                <span>Tipo de viaje</span>
+                <select name="tipo">
+                    <option value="">Todos</option>
+                    {% for key, label in trip_type_labels.items() %}
+                    <option value="{{ key }}" {{ 'selected' if filters.tipo==key else '' }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="field">
+                <span>Presupuesto</span>
+                <select name="presupuesto">
+                    <option value="">Todos</option>
+                    <option value="economico" {{ 'selected' if filters.presupuesto=='economico' else '' }}>Económico
+                    </option>
+                    <option value="moderado" {{ 'selected' if filters.presupuesto=='moderado' else '' }}>Moderado
+                    </option>
+                    <option value="premium" {{ 'selected' if filters.presupuesto=='premium' else '' }}>Premium</option>
+                </select>
+            </label>
+            <label class="field">
+                <span>Ordenar</span>
+                <select name="orden">
+                    <option value="recomendados" {{ 'selected' if filters.orden=='recomendados' else '' }}>Recomendados
+                    </option>
+                    <option value="rating" {{ 'selected' if filters.orden=='rating' else '' }}>Mejor valorados</option>
+                    <option value="precio_asc" {{ 'selected' if filters.orden=='precio_asc' else '' }}>Menor precio
+                    </option>
+                    <option value="precio_desc" {{ 'selected' if filters.orden=='precio_desc' else '' }}>Mayor precio
+                    </option>
+                </select>
+            </label>
+            <div class="filter-actions">
+                <button class="button button-primary" type="submit">Filtrar</button>
+                <a class="filter-clear" href="{{ url_for('explorar') }}">Limpiar</a>
+            </div>
+        </form>
+
+        <div class="results-toolbar">
+            <div>Mostrando <strong>{{ destinations|length }}</strong> destinos</div>
+            <button class="button button-ghost button-sm" id="compareSelected" type="button">Comparar
+                seleccionados</button>
+        </div>
+
+        {% if destinations %}
+        <div class="destination-grid catalog-grid-3">
+            {% for destination in destinations %}
+            <div class="selectable-card" data-slug="{{ destination.slug }}">
+                <label class="compare-check">
+                    <input type="checkbox" class="compare-box" value="{{ destination.slug }}">
+                    <span>Comparar</span>
+                </label>
+                {{ destination_card(destination) }}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div>⌕</div>
+            <h2>No encontramos coincidencias</h2>
+            <p>Prueba quitando algún filtro o usa el planificador inteligente.</p>
+            <a class="button button-primary" href="{{ url_for('explorar') }}">Ver todo</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
