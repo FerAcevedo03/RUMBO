@@ -1,4 +1,4 @@
-# TravelSmart Pro ✈️
+# RUMBO 
 
 Sistema web de recomendación de **viajes personalizados** desarrollado en Python
 con un enfoque **multiparadigma** (imperativo, funcional y lógico) sobre una
@@ -11,7 +11,7 @@ destinos alternativos.
 
 ---
 
-## 🧩 Los tres paradigmas
+## Los tres paradigmas usados en este proyecto
 
 El proyecto aplica de forma explícita y diferenciada los tres paradigmas exigidos:
 
@@ -26,10 +26,10 @@ pedido era 10), además de paquetes, extras y cupones.
 
 ---
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
-TravelSmart_Pro/
+RUMBO/
 ├── app.py                  # Aplicación Flask (rutas web + API)
 ├── controllers/
 │   └── controller.py       # Paradigma IMPERATIVO/OO
@@ -49,14 +49,14 @@ TravelSmart_Pro/
 
 ---
 
-## ⚙️ Requisitos
+## Requisitos
 
 - **Python 3.11 o superior**
 - pip
 
 ---
 
-## 🚀 Instalación y ejecución
+##  Instalación y ejecución
 
 ### 1. Crear y activar un entorno virtual
 
@@ -103,7 +103,7 @@ bash iniciar.sh
 
 ---
 
-## 🧪 Pruebas
+## Pruebas
 
 El proyecto incluye **49 pruebas** (unitarias y de integración) que cubren los
 tres paradigmas y las rutas web. Desde la raíz del proyecto:
@@ -121,7 +121,7 @@ Cobertura de las pruebas:
 
 ---
 
-## 🧠 Cómo funciona la recomendación (flujo)
+## Cómo funciona la recomendación (flujo)
 
 1. El usuario completa el formulario de preferencias en la web.
 2. El **controlador** (imperativo) normaliza y valida los datos.
@@ -131,10 +131,3 @@ Cobertura de las pruebas:
    la recomendación.
 5. La interfaz muestra el destino recomendado, sus razones, el itinerario y las
    alternativas.
-
----
-
-## 👥 Equipo
-
-Proyecto del curso **Lenguajes de Programación** — Equipo 6:
-*Sistema para recomendar viajes personalizados.*
