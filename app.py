@@ -133,6 +133,8 @@ def login():
 @app.route("/logout")
 def logout():
     session.pop("user", None)
+    session.pop("recent_bookings", None)
+    session.pop("last_booking", None)
     session.modified = True
     flash("Sesión cerrada correctamente.", "info")
     return redirect(url_for("index"))
@@ -483,17 +485,18 @@ def confirmacion(reference):
 @app.route("/mis-reservas")
 def mis_reservas():
     user = session.get("user")
-    email = request.args.get("email", "").strip()
+    if not user:
+        flash("Inicia sesión para ver tus reservas.", "info")
+        return redirect(url_for("login"))
 
+    email = request.args.get("email", "").strip()
     if email:
         bookings = booking_repository.find_by_email(email)
-    elif user:
+    else:
         by_email = booking_repository.find_by_email(user["email"])
         recent = booking_repository.recent(session.get("recent_bookings", []))
         seen = {b["reference"] for b in by_email}
         bookings = by_email + [b for b in recent if b["reference"] not in seen]
-    else:
-        bookings = booking_repository.recent(session.get("recent_bookings", []))
 
     return render_template("Reservas.html", bookings=bookings, searched_email=email)
 
