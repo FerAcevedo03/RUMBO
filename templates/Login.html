@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión — Rumbo{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 460px;">
+        <div class="booking-card" style="padding: 36px 32px;">
+            <span class="eyebrow">Acceso Rumbo</span>
+            <h1 style="font-size: 32px; margin: 8px 0 8px;">Iniciar sesión</h1>
+            <p style="color: var(--muted); margin-bottom: 24px;">Ingresa con tu cuenta para gestionar tus reservas y viajes.</p>
+
+            {% if error %}
+            <div style="background: #fdecea; color: #b42318; padding: 12px 14px; border-radius: 12px; margin-bottom: 18px; font-size: 14px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="post" style="display: grid; gap: 16px;">
+                <label class="field">
+                    <span>Correo electrónico</span>
+                    <input type="email" name="email" value="{{ email or '' }}" placeholder="" required>
+                </label>
+                <label class="field">
+                    <span>Contraseña</span>
+                    <input type="password" name="password" placeholder="" required>
+                </label>
+                <button class="button button-primary button-block" type="submit" style="margin-top: 6px;">Entrar</button>
+            </form>
+
+            <hr style="margin: 24px 0 16px;">
+            <p style="font-size: 13px; color: var(--muted); margin: 0;">
+                <strong>Cuenta de prueba:</strong><br>
+                Usuario: <code>docente@rumbo.pe</code> · Clave: <code>rumbo2026</code>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
