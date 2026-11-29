@@ -47,6 +47,11 @@ app.config.update(
 )
 booking_repository = BookingRepository(os.path.join(BASE_DIR, "storage", "bookings.json"))
 
+DEMO_USERS = {
+    "docente@rumbo.pe": {"password": "rumbo2026", "name": "Docente Frank Huamanchumo"},
+    "admin@rumbo.pe": {"password": "admin2026", "name": "Administrador"},
+}
+
 
 def _cart():
     return session.setdefault("cart", [])
@@ -96,7 +101,41 @@ def inject_global_context():
         "activity_labels": ACTIVITY_LABELS,
         "trip_type_labels": TRIP_TYPE_LABELS,
         "engine_status": estado_motor_logico(),
+        "current_user": session.get("user"),
     }
+
+
+# ---------------------------------------------------------------------------
+# Autenticación demo
+# ---------------------------------------------------------------------------
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if session.get("user"):
+        return redirect(url_for("index"))
+
+    error = None
+    email = ""
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "").strip()
+        user = DEMO_USERS.get(email)
+        if user and user["password"] == password:
+            session["user"] = {"email": email, "name": user["name"]}
+            session.modified = True
+            flash(f"Bienvenido, {user['name']}.", "success")
+            return redirect(url_for("index"))
+        error = "Correo o contraseña incorrectos."
+
+    return render_template("Login.html", error=error, email=email)
+
+
+@app.route("/logout")
+def logout():
+    session.pop("user", None)
+    session.modified = True
+    flash("Sesión cerrada correctamente.", "info")
+    return redirect(url_for("index"))
 
 
 # ---------------------------------------------------------------------------

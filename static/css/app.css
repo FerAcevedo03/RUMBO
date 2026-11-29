@@ -782,4 +782,34 @@ html[data-theme="dark"] .button-primary:hover { color: #0e1412; }
 
 #recommendedPackages .package-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 340px)); }
 
+/* AJUSTES DE EXPLORAR Y DETALLE DE DESTINO */
+.compact-page-head { padding: 24px 0 20px; }
+.head-ai-pill { background: linear-gradient(155deg, #113c32 0%, #0b241e 100%); color: #fff; border-color: rgba(255,255,255,.12); }
+.head-ai-pill small { color: #c4d3ce; }
+.head-ai-pill .button-primary { background: var(--accent); color: #113c32; }
+
+.dest-hero-wrap { padding: 20px 0 8px; }
+.dest-hero-banner { position: relative; min-height: 410px; border-radius: 30px; overflow: hidden; display: flex; align-items: end; color: #fff; background: var(--hero-image) center/cover no-repeat; background-color: #113c32; box-shadow: var(--shadow); }
+.dest-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,16,.15) 0%, rgba(10,20,16,.88) 100%); }
+.dest-hero-inner { position: relative; z-index: 2; width: 100%; padding: 40px 44px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+.dest-hero-inner h1 { font-size: clamp(42px, 5.5vw, 68px); margin: 8px 0 6px; color: #fff; }
+.dest-hero-inner p { font-size: 18px; color: rgba(255,255,255,.86); margin-bottom: 18px; }
+
+.destination-detail-section { padding: 48px 0 76px; }
+.dest-intro-block { margin-bottom: 28px; }
+.dest-intro-block h2 { font-size: clamp(28px, 3vw, 38px); margin: 8px 0 12px; }
+.dest-lead { font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 680px; margin: 0; }
+.destination-detail-section .content-block { margin-top: 48px; }
+
+.booking-card-dark { background: linear-gradient(155deg, #113c32 0%, #0b241e 100%); color: #fff; border-color: rgba(255,255,255,.12); box-shadow: var(--shadow); }
+.booking-card-dark h3 { color: #fff; }
+.booking-card-dark > p, .booking-card-dark .booking-price small, .booking-card-dark .booking-price span, .booking-card-dark .safe-list { color: #c4d3ce; }
+.booking-card-dark .booking-price strong { color: var(--accent); font-family: "Fraunces", Georgia, serif; }
+.booking-card-dark hr { border-color: rgba(255,255,255,.14); }
+
+@media (max-width: 720px) {
+  .dest-hero-banner { min-height: 360px; border-radius: 22px; }
+  .dest-hero-inner { padding: 26px 22px; flex-direction: column; align-items: flex-start; }
+}
+
 .alternative-card span { width: fit-content; padding: 4px 10px; border-radius: 99px; background: rgba(17, 27, 22, 0.72); backdrop-filter: blur(6px); font-weight: 700; margin-bottom: 6px; }

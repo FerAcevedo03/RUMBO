@@ -1,0 +1,130 @@
+[
+  {
+    "customer": {
+      "first_name": "Keren",
+      "last_name": "Esquivel Lozada",
+      "email": "keren@gmail.com",
+      "phone": "999 888 777",
+      "document": "54768934",
+      "notes": ""
+    },
+    "payment": {
+      "method": "yape",
+      "reference": "926867951",
+      "last4": ""
+    },
+    "status": "Confirmada",
+    "summary": {
+      "items": [
+        {
+          "extras": [],
+          "item_id": "f52ed77962",
+          "package_id": "PK-CUS-LUX",
+          "travel_date": "2026-12-29",
+          "travelers": 1,
+          "package": {
+            "id": "PK-CUS-LUX",
+            "destination_slug": "cusco",
+            "name": "Cusco Premium",
+            "category": "Premium",
+            "days": 7,
+            "nights": 6,
+            "price": 890,
+            "old_price": 1050,
+            "hotel": "Hotel 4★ superior",
+            "transport": "Traslados privados y tren panorámico",
+            "meals": "Desayunos + 2 cenas",
+            "includes": [
+              "Machu Picchu",
+              "Valle Sagrado",
+              "Maras y Moray",
+              "Experiencia gastronómica"
+            ],
+            "featured": true
+          },
+          "destination": {
+            "id": 1,
+            "slug": "cusco",
+            "name": "Cusco",
+            "country": "Perú",
+            "region": "Sierra sur",
+            "tagline": "Historia viva entre montañas",
+            "description": "Cusco es el corazón histórico de los Andes. Sus calles incas, barrios artesanales y paisajes del Valle Sagrado convierten cada día en una experiencia cultural distinta.",
+            "image": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1600&q=85",
+            "gallery": [
+              "https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=1000&q=80",
+              "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1000&q=80",
+              "https://images.unsplash.com/photo-1531065208531-4036c0dba3ca?auto=format&fit=crop&w=1000&q=80"
+            ],
+            "budget_level": [
+              "economico",
+              "moderado",
+              "premium"
+            ],
+            "trip_types": [
+              "cultural",
+              "historico",
+              "aventura",
+              "gastronomico"
+            ],
+            "climate": "templado",
+            "ideal_duration_min": 4,
+            "ideal_duration_max": 10,
+            "activities": [
+              "museos",
+              "montana",
+              "gastronomia",
+              "fotografia"
+            ],
+            "group_types": [
+              "solo",
+              "pareja",
+              "amigos",
+              "familia"
+            ],
+            "gender_preferences": [
+              "masculino",
+              "femenino",
+              "prefiero_no_decir"
+            ],
+            "intensity": [
+              "media",
+              "alta"
+            ],
+            "accessibility": [
+              "estandar",
+              "asistencia"
+            ],
+            "rating": 4.9,
+            "reviews": 1284,
+            "base_price": 490,
+            "best_months": "Abril a octubre",
+            "altitude": "3,399 m s. n. m.",
+            "airport": "Aeropuerto Alejandro Velasco Astete",
+            "featured": true,
+            "highlights": {
+              "budget": "Flexible",
+              "duration": "5 a 9 días",
+              "group": "Todos"
+            }
+          },
+          "extra_details": [],
+          "season_multiplier": 1.12,
+          "package_total": 996.8,
+          "extras_total": 0,
+          "subtotal": 996.8
+        }
+      ],
+      "subtotal": 996.8,
+      "discount": 0.0,
+      "service_fee": 24.92,
+      "total": 1021.72,
+      "coupon_code": "",
+      "coupon": null,
+      "coupon_error": null,
+      "currency": "PEN"
+    },
+    "reference": "TS-2026-8F3990",
+    "created_at": "2026-11-28T19:05:11"
+  }
+]

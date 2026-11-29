@@ -3,28 +3,149 @@
 {% block title %}{{ destination.name }} — Rumbo{% endblock %}
 {% block description %}Descubre {{ destination.name }}, itinerarios, actividades y paquetes reservables.{% endblock %}
 {% block content %}
-<section class="destination-hero" style="--hero-image:url('{{ destination.image }}')">
-    <div class="destination-hero-shade"></div>
-    <div class="container destination-hero-content">
-        <div><span class="kicker light"><span></span> {{ destination.region }}</span><h1>{{ destination.name }}</h1><p>{{ destination.tagline }}</p><div class="destination-hero-meta"><span>★ {{ destination.rating }} ({{ destination.reviews }} reseñas)</span><span>{{ destination.best_months }}</span><span>Desde {{ destination.base_price|money }}</span></div></div>
-        <form action="{{ url_for('toggle_favorite', slug=destination.slug) }}" method="post"><button class="button button-glass" type="submit">{{ '♥ Guardado' if is_favorite else '♡ Guardar destino' }}</button></form>
+<section class="dest-hero-wrap">
+    <div class="container">
+        <div class="dest-hero-banner" style="--hero-image:url('{{ destination.image }}')">
+            <div class="dest-hero-shade"></div>
+            <div class="dest-hero-inner">
+                <div>
+                    <span class="kicker light"><span></span> {{ destination.region }}</span>
+                    <h1>{{ destination.name }}</h1>
+                    <p>{{ destination.tagline }}</p>
+                    <div class="destination-hero-meta">
+                        <span>★ {{ destination.rating }} ({{ destination.reviews }} reseñas)</span>
+                        <span>{{ destination.best_months }}</span>
+                        <span>Desde {{ destination.base_price|money }}</span>
+                    </div>
+                </div>
+                <form action="{{ url_for('toggle_favorite', slug=destination.slug) }}" method="post">
+                    <button class="button button-glass" type="submit">{{ '♥ Guardado' if is_favorite else '♡ Guardar
+                        destino' }}</button>
+                </form>
+            </div>
+        </div>
     </div>
 </section>
 
 <section class="section destination-detail-section">
     <div class="container detail-layout">
         <div class="detail-main">
-            <div class="section-heading"><span class="eyebrow">La experiencia</span><h2>{{ destination.description }}</h2></div>
-            <div class="fact-grid"><div><small>Duración ideal</small><strong>{{ destination.ideal_duration_min }}–{{ destination.ideal_duration_max }} días</strong></div><div><small>Clima</small><strong>{{ destination.climate|capitalize }}</strong></div><div><small>Altitud</small><strong>{{ destination.altitude }}</strong></div><div><small>Acceso</small><strong>{{ destination.airport }}</strong></div></div>
-            <div class="content-block"><div class="section-heading small"><span class="eyebrow">Qué puedes hacer</span><h2>Experiencias principales</h2></div><div class="chip-grid">{% for activity in destination.activities %}<span class="activity-chip">✦ {{ activity_labels.get(activity, activity|replace('_',' ')|title) }}</span>{% endfor %}</div></div>
-            <div class="content-block"><div class="section-heading small split-heading"><div><span class="eyebrow">Itinerario sugerido</span><h2>{{ selected_days }} días bien aprovechados</h2></div><form method="get" class="day-selector"><select name="dias" onchange="this.form.submit()">{% for day in range(2, 11) %}<option value="{{ day }}" {{ 'selected' if selected_days == day else '' }}>{{ day }} días</option>{% endfor %}</select></form></div><div class="timeline">{% for item in itinerary %}<article><span>{{ '%02d'|format(item.day) }}</span><div><small>{{ item.pace }}</small><h3>{{ item.title }}</h3><p>{{ item.description }}</p></div></article>{% endfor %}</div></div>
-            <div class="content-block"><div class="section-heading small"><span class="eyebrow">Galería</span><h2>Una vista previa</h2></div><div class="gallery-grid">{% for image in destination.gallery %}<img src="{{ image }}" alt="{{ destination.name }}" loading="lazy">{% endfor %}</div></div>
+            <div class="dest-intro-block">
+                <span class="eyebrow">La experiencia</span>
+                <h2>Sobre {{ destination.name }}</h2>
+                <p class="dest-lead">{{ destination.description }}</p>
+            </div>
+
+            <div class="fact-grid">
+                <div><small>Duración ideal</small><strong>{{ destination.ideal_duration_min }}–{{
+                        destination.ideal_duration_max }} días</strong></div>
+                <div><small>Clima</small><strong>{{ destination.climate|capitalize }}</strong></div>
+                <div><small>Altitud</small><strong>{{ destination.altitude }}</strong></div>
+                <div><small>Acceso</small><strong>{{ destination.airport }}</strong></div>
+            </div>
+
+            <div class="content-block">
+                <div class="section-heading small">
+                    <span class="eyebrow">Qué puedes hacer</span>
+                    <h2>Experiencias principales</h2>
+                </div>
+                <div class="chip-grid">
+                    {% for activity in destination.activities %}
+                    <span class="activity-chip">✦ {{ activity_labels.get(activity, activity|replace('_',' ')|title)
+                        }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="content-block" id="itinerario">
+                <div class="section-heading small split-heading">
+                    <div>
+                        <span class="eyebrow">Itinerario sugerido</span>
+                        <h2>{{ selected_days }} días bien aprovechados</h2>
+                    </div>
+                    <form method="get" action="#itinerario" class="day-selector">
+                        <select name="dias" onchange="this.form.submit()">
+                            {% for day in range(2, 11) %}
+                            <option value="{{ day }}" {{ 'selected' if selected_days==day else '' }}>{{ day }} días
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+                <div style="display:grid; gap:10px;">
+                    {% for item in itinerary %}
+                    <details class="rec-day-card" {{ 'open' if loop.first else '' }}>
+                        <summary class="rec-day-head" style="cursor:pointer; margin-bottom:0; list-style:none;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <b>Día {{ '%02d'|format(item.day) }}</b>
+                                <strong>{{ item.title }}</strong>
+                            </div>
+                            <small>{{ item.pace }} ▾</small>
+                        </summary>
+                        <p style="margin-top:12px;">{{ item.description }}</p>
+                    </details>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if destination.gallery %}
+            <div class="content-block">
+                <div class="section-heading small">
+                    <span class="eyebrow">Galería</span>
+                    <h2>Una vista previa</h2>
+                </div>
+                <div class="gallery-grid">
+                    {% for image in destination.gallery %}
+                    <img src="{{ image }}" alt="{{ destination.name }}" loading="lazy"
+                        onerror="this.onerror=null;this.src='{{ destination.image }}';">
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
         </div>
+
         <aside class="booking-sticky">
-            <div class="booking-card"><span class="eyebrow">Plan rápido</span><h3>Viaja a {{ destination.name }}</h3><p>Elige un paquete y personalízalo en el carrito.</p>{% if packages %}<div class="booking-price"><small>Desde</small><strong>{{ packages|map(attribute='price')|min|money }}</strong><span>por persona</span></div><a class="button button-primary button-block" href="#packages">Ver paquetes</a>{% else %}<a class="button button-primary button-block" href="{{ url_for('formulario') }}">Crear itinerario</a>{% endif %}<hr><ul class="safe-list"><li>✓ Cotización instantánea</li><li>✓ Extras opcionales</li><li>✓ Pago de demostración seguro</li></ul></div>
+            <div class="booking-card booking-card-dark">
+                <span class="eyebrow light">Plan rápido</span>
+                <h3>Viaja a {{ destination.name }}</h3>
+                <p>Elige un paquete y personalízalo en el carrito.</p>
+                {% if packages %}
+                <div class="booking-price">
+                    <small>Desde</small>
+                    <strong>{{ packages|map(attribute='price')|min|money }}</strong>
+                    <span>por persona</span>
+                </div>
+                <a class="button button-light button-block" href="#packages">Ver paquetes</a>
+                {% else %}
+                <a class="button button-light button-block" href="{{ url_for('formulario') }}">Crear itinerario</a>
+                {% endif %}
+                <hr>
+                <ul class="safe-list">
+                    <li>✓ Cotización instantánea</li>
+                    <li>✓ Extras opcionales</li>
+                    <li>✓ Pago de demostración seguro</li>
+                </ul>
+            </div>
         </aside>
     </div>
 </section>
 
-{% if packages %}<section class="section section-soft" id="packages"><div class="container"><div class="section-heading split-heading"><div><span class="eyebrow">Paquetes disponibles</span><h2>Elige cómo vivir {{ destination.name }}</h2></div><a class="text-link" href="{{ url_for('paquetes') }}">Ver todos →</a></div><div class="package-grid">{% for package in packages %}{{ package_card(package, destination, default_date) }}{% endfor %}</div></div></section>{% endif %}
+{% if packages %}
+<section class="section section-soft" id="packages">
+    <div class="container">
+        <div class="section-heading split-heading">
+            <div>
+                <span class="eyebrow">Paquetes disponibles</span>
+                <h2>Elige cómo vivir {{ destination.name }}</h2>
+            </div>
+            <a class="text-link" href="{{ url_for('paquetes') }}">Ver todos →</a>
+        </div>
+        <div class="package-grid rec-pkg-grid">
+            {% for package in packages %}
+            {{ package_card(package, destination, default_date) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endblock %}
