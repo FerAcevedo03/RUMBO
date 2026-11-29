@@ -468,7 +468,7 @@ def checkout():
         "Checkout.html",
         summary=summary,
         payment_methods=PAYMENT_METHODS,
-        form_data={},
+        form_data={"email": session["user"]["email"]} if session.get("user") else {},
     )
 
 
@@ -482,13 +482,20 @@ def confirmacion(reference):
 
 @app.route("/mis-reservas")
 def mis_reservas():
+    user = session.get("user")
     email = request.args.get("email", "").strip()
+
     if email:
         bookings = booking_repository.find_by_email(email)
+    elif user:
+        by_email = booking_repository.find_by_email(user["email"])
+        recent = booking_repository.recent(session.get("recent_bookings", []))
+        seen = {b["reference"] for b in by_email}
+        bookings = by_email + [b for b in recent if b["reference"] not in seen]
     else:
         bookings = booking_repository.recent(session.get("recent_bookings", []))
-    return render_template("Reservas.html", bookings=bookings, searched_email=email)
 
+    return render_template("Reservas.html", bookings=bookings, searched_email=email)
 
 @app.route("/nueva-busqueda", methods=["POST"])
 def nueva_busqueda_page():
