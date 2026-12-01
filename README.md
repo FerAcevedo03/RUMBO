@@ -39,7 +39,7 @@ RUMBO/
 │   ├── logic_rules.py      # Paradigma LÓGICO (kanren + fallback)
 │   └── services.py         # Persistencia de reservas
 ├── templates/              # Vistas HTML (Jinja2)
-├── static/                 # CSS y JavaScript
+├── static/                 # CSS , JavaScript e imagenes
 ├── storage/                # Datos de reservas (JSON)
 ├── tests/                  # Pruebas unitarias y de integración
 ├── requirements.txt        # Dependencias base
